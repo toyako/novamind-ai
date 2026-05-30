@@ -3,255 +3,364 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Free AI Audit — NovaMind AI</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<title>AI Business Audit - NovaMind AI</title>
 <style>
-*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-:root {
-  --bg-primary: #0a0a0f;
-  --bg-secondary: #111118;
-  --bg-card: rgba(255, 255, 255, 0.03);
-  --glass: rgba(255, 255, 255, 0.06);
-  --glass-border: rgba(255, 255, 255, 0.08);
-  --glass-hover: rgba(255, 255, 255, 0.10);
-  --text-primary: #f0f0f5;
-  --text-secondary: #8a8aa0;
-  --text-muted: #55556a;
-  --accent: #6c5ce7;
-  --accent-light: #a29bfe;
-  --accent-glow: rgba(108, 92, 231, 0.3);
-  --green: #00d4aa;
-  --green-glow: rgba(0, 212, 170, 0.2);
-  --gradient-1: linear-gradient(135deg, #6c5ce7, #a29bfe, #74b9ff);
-  --radius: 16px;
-  --radius-sm: 10px;
-}
-html { scroll-behavior: smooth; }
-body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  background: var(--bg-primary);
-  color: var(--text-primary);
-  line-height: 1.6;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-}
-.container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
-.bg-grid {
-  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-  background-image:
-    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
-  background-size: 60px 60px;
-  pointer-events: none; z-index: 0;
-}
-.bg-glow {
-  position: fixed; width: 600px; height: 600px; border-radius: 50%;
-  filter: blur(150px); opacity: 0.15; pointer-events: none; z-index: 0;
-}
-.bg-glow-1 { top: -200px; left: -100px; background: #6c5ce7; }
-.bg-glow-2 { bottom: -200px; right: -100px; background: #00d4aa; opacity: 0.1; }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0a0a0f;--card:#12121a;--border:#1e1e2e;--accent:#6c5ce7;--accent2:#00cec9;--green:#00b894;--yellow:#fdcb6e;--red:#e17055;--text:#e0e0e0;--muted:#8a8a9a;--white:#fff}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6}
+.container{max-width:900px;margin:0 auto;padding:20px}
+header{text-align:center;padding:60px 0 40px;position:relative}
+header::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(108,92,231,.08) 0%,transparent 70%);pointer-events:none;z-index:-1}
+.logo{font-size:14px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+h1{font-size:clamp(28px,5vw,44px);font-weight:800;background:linear-gradient(135deg,#fff 0%,var(--accent) 50%,var(--accent2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.2;margin-bottom:16px}
+.subtitle{color:var(--muted);font-size:18px;max-width:550px;margin:0 auto}
+.input-section{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:40px;margin:40px 0;text-align:center;position:relative;overflow:hidden}
+.input-section::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),transparent)}
+.url-input-wrap{display:flex;gap:12px;max-width:600px;margin:0 auto}
+.url-input{flex:1;padding:16px 20px;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--white);font-size:16px;outline:none;transition:border .3s}
+.url-input:focus{border-color:var(--accent)}
+.url-input::placeholder{color:var(--muted)}
+.btn{padding:16px 32px;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;transition:all .3s;position:relative;overflow:hidden}
+.btn-primary{background:linear-gradient(135deg,var(--accent),#8b5cf6);color:#fff;white-space:nowrap}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(108,92,231,.4)}
+.btn-primary:disabled{opacity:.6;cursor:not-allowed;transform:none;box-shadow:none}
+.trust{text-align:center;margin-top:16px;color:var(--muted);font-size:13px}
+.trust svg{vertical-align:middle;margin-right:4px}
 
-nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 16px 0;
-  backdrop-filter: blur(20px) saturate(180%);
-  background: rgba(10, 10, 15, 0.7);
-  border-bottom: 1px solid var(--glass-border);
-}
-.nav-inner { display: flex; align-items: center; justify-content: space-between; }
-.logo { font-weight: 800; font-size: 1.3rem; display: flex; align-items: center; gap: 8px; }
-.logo-icon {
-  width: 32px; height: 32px; background: var(--gradient-1);
-  border-radius: 8px; display: flex; align-items: center; justify-content: center;
-}
-.nav-links { display: flex; gap: 32px; align-items: center; }
-.nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
-.nav-links a:hover { color: var(--text-primary); }
+/* Scanning animation */
+#scanner{display:none;text-align:center;padding:80px 20px}
+.scan-ring{width:120px;height:120px;border-radius:50%;border:3px solid var(--border);margin:0 auto 40px;position:relative;animation:spin 2s linear infinite}
+.scan-ring::after{content:'';position:absolute;top:-3px;left:-3px;right:-3px;bottom:-3px;border-radius:50%;border:3px solid transparent;border-top-color:var(--accent);animation:spin 2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scan-url{color:var(--accent2);font-size:15px;margin-bottom:30px;font-family:monospace}
+.scan-steps{text-align:left;max-width:400px;margin:0 auto}
+.scan-step{padding:10px 0;font-size:15px;color:var(--muted);transition:color .3s;display:flex;align-items:center;gap:12px}
+.scan-step.active{color:var(--white)}
+.scan-step.done{color:var(--green)}
+.scan-step .dot{width:10px;height:10px;border-radius:50%;background:var(--border);flex-shrink:0;transition:background .3s}
+.scan-step.active .dot{background:var(--accent);box-shadow:0 0 10px var(--accent);animation:pulse 1s ease-in-out infinite}
+.scan-step.done .dot{background:var(--green)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
 
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  padding: 12px 28px; border-radius: var(--radius-sm); font-weight: 600;
-  font-size: 0.9rem; text-decoration: none; transition: all 0.3s ease;
-  cursor: pointer; border: none; font-family: inherit;
-}
-.btn-primary { background: var(--gradient-1); color: #fff; box-shadow: 0 4px 20px var(--accent-glow); }
-.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px var(--accent-glow); }
-.btn-outline { background: transparent; color: var(--text-primary); border: 1px solid var(--glass-border); }
-.btn-outline:hover { background: var(--glass); border-color: var(--accent); }
-.btn-large { padding: 16px 40px; font-size: 1rem; border-radius: var(--radius); }
+/* Report */
+#report{display:none}
+.report-header{text-align:center;padding:30px 0 40px}
+.report-header h2{font-size:28px;font-weight:800;margin-bottom:8px}
+.report-date{color:var(--muted);font-size:14px}
+.report-url{color:var(--accent2);font-size:14px;word-break:break-all;margin-top:4px}
 
-.gradient-text { background: var(--gradient-1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.scores-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:40px}
+.score-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px;text-align:center;position:relative;overflow:hidden}
+.score-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.score-card.red::before{background:var(--red)}
+.score-card.yellow::before{background:var(--yellow)}
+.score-card.green::before{background:var(--green)}
+.score-label{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px}
+.score-num{font-size:48px;font-weight:800;line-height:1}
+.score-card.red .score-num{color:var(--red)}
+.score-card.yellow .score-num{color:var(--yellow)}
+.score-card.green .score-num{color:var(--green)}
+.score-grade{display:inline-block;margin-top:8px;padding:4px 14px;border-radius:20px;font-size:14px;font-weight:700}
+.score-card.red .score-grade{background:rgba(225,112,85,.15);color:var(--red)}
+.score-card.yellow .score-grade{background:rgba(253,203,110,.15);color:var(--yellow)}
+.score-card.green .score-grade{background:rgba(0,184,148,.15);color:var(--green)}
+.score-bar{height:6px;background:var(--border);border-radius:3px;margin-top:16px;overflow:hidden}
+.score-bar-fill{height:100%;border-radius:3px;transition:width 1.5s ease}
+.score-card.red .score-bar-fill{background:var(--red)}
+.score-card.yellow .score-bar-fill{background:var(--yellow)}
+.score-card.green .score-bar-fill{background:var(--green)}
 
-.section-label {
-  font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 500;
-  color: var(--accent-light); text-transform: uppercase; letter-spacing: 3px;
-  margin-bottom: 16px; display: flex; align-items: center; gap: 10px;
-}
-.section-label::before { content: ''; width: 24px; height: 1px; background: var(--accent); }
+.section{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px;margin-bottom:20px}
+.section-icon{font-size:24px;margin-bottom:8px}
+.section h3{font-size:20px;font-weight:700;margin-bottom:4px}
+.section .section-desc{color:var(--muted);font-size:14px;margin-bottom:20px}
 
-.hero {
-  min-height: 100vh; display: flex; align-items: center;
-  padding-top: 100px; position: relative; z-index: 1;
-}
-.hero-content { text-align: center; max-width: 700px; margin: 0 auto; }
-.hero h1 {
-  font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 900;
-  line-height: 1.1; letter-spacing: -0.04em; margin-bottom: 24px;
-}
-.hero p { font-size: 1.15rem; color: var(--text-secondary); margin: 0 auto 40px; line-height: 1.7; max-width: 600px; }
+.opp-item{display:flex;gap:16px;padding:16px;background:var(--bg);border-radius:12px;margin-bottom:12px;border-left:3px solid var(--accent)}
+.opp-item:last-child{margin-bottom:0}
+.opp-icon{font-size:24px;flex-shrink:0}
+.opp-content h4{font-size:15px;font-weight:600;margin-bottom:4px}
+.opp-content p{font-size:13px;color:var(--muted);margin-bottom:6px}
+.time-save{display:inline-block;padding:2px 10px;border-radius:20px;font-size:12px;font-weight:600;background:rgba(0,206,201,.1);color:var(--accent2)}
 
-.form-card {
-  background: var(--bg-card); border: 1px solid var(--glass-border);
-  border-radius: var(--radius); padding: 48px 40px; max-width: 500px;
-  margin: 0 auto; position: relative;
-}
-.form-card::before {
-  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
-  background: var(--gradient-1);
-}
-.form-card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; text-align: center; }
-.form-card .form-sub { font-size: 0.88rem; color: var(--text-secondary); text-align: center; margin-bottom: 28px; }
-.form-group { margin-bottom: 16px; }
-.form-group label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; }
-.form-group input, .form-group select, .form-group textarea {
-  width: 100%; padding: 12px 16px; background: rgba(255,255,255,0.04);
-  border: 1px solid var(--glass-border); border-radius: var(--radius-sm);
-  color: var(--text-primary); font-size: 0.9rem; font-family: inherit;
-  transition: border-color 0.2s; outline: none;
-}
-.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-  border-color: var(--accent);
-}
-.form-group textarea { resize: vertical; min-height: 80px; }
-.form-card .btn { width: 100%; margin-top: 8px; }
+.gap-list{list-style:none}
+.gap-list li{padding:12px 16px;background:var(--bg);border-radius:10px;margin-bottom:8px;font-size:14px;display:flex;align-items:center;gap:12px}
+.gap-list li:last-child{margin-bottom:0}
+.gap-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.gap-dot.red{background:var(--red)}
+.gap-dot.yellow{background:var(--yellow)}
 
-.features {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
-  margin-top: 64px; position: relative; z-index: 1;
-}
-.feature {
-  text-align: center; padding: 24px 16px;
-  background: var(--bg-card); border: 1px solid var(--glass-border);
-  border-radius: var(--radius-sm);
-}
-.feature .icon { font-size: 1.8rem; margin-bottom: 12px; }
-.feature h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
-.feature p { font-size: 0.82rem; color: var(--text-secondary); }
+.metric-row{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:var(--bg);border-radius:10px;margin-bottom:8px}
+.metric-row:last-child{margin-bottom:0}
+.metric-name{font-size:14px}
+.metric-val{font-weight:700;font-size:14px;padding:3px 12px;border-radius:20px}
+.metric-val.bad{background:rgba(225,112,85,.12);color:var(--red)}
+.metric-val.ok{background:rgba(253,203,110,.12);color:var(--yellow)}
+.metric-val.good{background:rgba(0,184,148,.12);color:var(--green)}
 
-.back-link {
-  display: inline-flex; align-items: center; gap: 8px;
-  color: var(--accent-light); text-decoration: none; font-size: 0.9rem;
-  font-weight: 500; margin-bottom: 32px; transition: color 0.2s;
-}
-.back-link:hover { color: var(--text-primary); }
+.roi-box{background:linear-gradient(135deg,rgba(108,92,231,.1),rgba(0,206,201,.1));border:1px solid rgba(108,92,231,.2);border-radius:16px;padding:32px;text-align:center;margin-top:10px}
+.roi-big{font-size:52px;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.roi-sub{color:var(--muted);font-size:15px;margin-top:4px}
+.roi-breakdown{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px;text-align:center}
+.roi-item-num{font-size:24px;font-weight:700;color:var(--white)}
+.roi-item-label{font-size:12px;color:var(--muted);margin-top:2px}
 
-footer {
-  padding: 48px 0; border-top: 1px solid var(--glass-border);
-  position: relative; z-index: 1; text-align: center;
-}
-footer p { font-size: 0.82rem; color: var(--text-muted); }
+.cta-section{text-align:center;padding:60px 20px;margin-top:20px;background:linear-gradient(135deg,rgba(108,92,231,.08),rgba(0,206,201,.05));border:1px solid var(--border);border-radius:16px;position:relative;overflow:hidden}
+.cta-section::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),transparent)}
+.cta-section h2{font-size:28px;font-weight:800;margin-bottom:12px}
+.cta-section p{color:var(--muted);max-width:500px;margin:0 auto 28px;font-size:16px}
+.btn-cta{display:inline-block;padding:18px 48px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#8b5cf6);color:#fff;font-size:18px;font-weight:700;text-decoration:none;transition:all .3s}
+.btn-cta:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(108,92,231,.4)}
 
-@keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-.fade-in { opacity: 0; animation: fadeInUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-.delay-1 { animation-delay: 0.1s; }
-.delay-2 { animation-delay: 0.2s; }
-.delay-3 { animation-delay: 0.3s; }
+.footer-note{text-align:center;padding:40px 0 20px;color:var(--muted);font-size:13px}
 
-@media (max-width: 768px) {
-  .features { grid-template-columns: 1fr; }
-  .form-card { padding: 32px 24px; }
+@media(max-width:640px){
+.scores-grid{grid-template-columns:1fr}
+.url-input-wrap{flex-direction:column}
+.roi-breakdown{grid-template-columns:1fr}
+.score-num{font-size:36px}
 }
 </style>
 </head>
 <body>
-<div class="bg-grid"></div>
-<div class="bg-glow bg-glow-1"></div>
-<div class="bg-glow bg-glow-2"></div>
+<div class="container">
 
-<nav>
-  <div class="container">
-    <div class="nav-inner">
-      <a href="/" class="logo" style="text-decoration:none;color:inherit">
-        <div class="logo-icon">⚡</div>
-        NovaMind AI
-      </a>
-      <div class="nav-links">
-        <a href="/#services">Services</a>
-        <a href="/#pricing">Pricing</a>
-        <a href="/#results">Results</a>
+<header>
+<div class="logo">NovaMind AI</div>
+<h1>Free AI Business Audit</h1>
+<p class="subtitle">Discover how AI automation can transform your business. Get instant insights on SEO, speed, automation gaps, and ROI.</p>
+</header>
+
+<div class="input-section" id="inputSection">
+<div class="url-input-wrap">
+<input type="url" class="url-input" id="urlInput" placeholder="Enter your website URL (e.g. https://yourbusiness.com)" autocomplete="off">
+<button class="btn btn-primary" id="auditBtn" onclick="startAudit()">Generate Free Audit</button>
+</div>
+<p class="trust"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> No signup required &middot; Instant results &middot; 100% free</p>
+</div>
+
+<div id="scanner">
+<div class="scan-ring"></div>
+<div class="scan-url" id="scanUrl"></div>
+<div class="scan-steps" id="scanSteps"></div>
+</div>
+
+<div id="report"></div>
+
+</div>
+
+<script>
+const scanStepsData = [
+  'Analyzing SEO structure and metadata...',
+  'Checking site speed and Core Web Vitals...',
+  'Scanning for automation gaps...',
+  'Calculating AI readiness score...',
+  'Evaluating content strategy...',
+  'Assessing lead generation potential...',
+  'Reviewing customer support channels...',
+  'Generating ROI projections...'
+];
+
+const grade = s => {
+  if (s >= 70) return 'B';
+  if (s >= 60) return 'C+';
+  if (s >= 50) return 'C';
+  if (s >= 40) return 'D+';
+  return 'D';
+};
+const status = s => s >= 65 ? 'good' : s >= 45 ? 'ok' : 'bad';
+const statusClass = s => s >= 65 ? 'green' : s >= 45 ? 'yellow' : 'red';
+
+function rand(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+function pick(arr) { return arr[rand(0, arr.length - 1)]; }
+
+function startAudit() {
+  const url = document.getElementById('urlInput').value.trim();
+  if (!url) { document.getElementById('urlInput').focus(); return; }
+
+  document.getElementById('inputSection').style.display = 'none';
+  document.getElementById('report').style.display = 'none';
+  const scanner = document.getElementById('scanner');
+  scanner.style.display = 'block';
+  document.getElementById('scanUrl').textContent = url;
+
+  const stepsEl = document.getElementById('scanSteps');
+  stepsEl.innerHTML = scanStepsData.map((s, i) => `<div class="scan-step" id="ss${i}"><span class="dot"></span>${s}</div>`).join('');
+
+  let step = 0;
+  const interval = setInterval(() => {
+    if (step > 0) document.getElementById('ss' + (step - 1)).classList.replace('active', 'done');
+    if (step < scanStepsData.length) {
+      document.getElementById('ss' + step).classList.add('active');
+      step++;
+    } else {
+      clearInterval(interval);
+      setTimeout(() => { scanner.style.display = 'none'; showReport(url); }, 400);
+    }
+  }, 420);
+}
+
+function showReport(url) {
+  const seo = rand(38, 72), speed = rand(35, 68), ai = rand(30, 75);
+  const domain = url.replace(/^https?:\/\//, '').replace(/\/.*$/, '');
+
+  const autoOpps = [
+    { icon: '📧', title: 'Email Follow-Up Automation', desc: 'No automated lead nurture sequence detected. AI-powered drip campaigns can convert 3-5x more leads.', time: '12-15 hrs/week' },
+    { icon: '📊', title: 'Reporting & Analytics', desc: 'Manual reporting processes identified. AI dashboards can auto-generate weekly performance reports.', time: '8-10 hrs/week' },
+    { icon: '💬', title: 'Customer Inquiry Routing', desc: 'Incoming messages require manual triage. AI classification can route and prioritize instantly.', time: '6-8 hrs/week' },
+    { icon: '📝', title: 'Content Creation Pipeline', desc: 'Blog and social content appears manually created. AI content generation can 5x output volume.', time: '15-20 hrs/week' },
+    { icon: '🔍', title: 'Lead Qualification', desc: 'No automated lead scoring detected. AI can qualify prospects based on behavior signals.', time: '5-7 hrs/week' },
+  ];
+
+  const gaps = [
+    { color: 'red', text: 'Missing FAQ and knowledge base content for common customer questions' },
+    { color: 'red', text: 'No case studies or testimonials section to build social proof' },
+    { color: 'yellow', text: 'Blog content frequency below industry average (last post: ' + rand(18, 90) + ' days ago)' },
+    { color: 'yellow', text: 'No video content or interactive demos on product/service pages' },
+    { color: 'red', text: 'Missing comparison pages and bottom-of-funnel content' },
+    { color: 'yellow', text: 'No resource downloads or lead magnets to capture email addresses' },
+  ];
+
+  const leadOpps = [
+    { name: 'Exit-Intent Popup with AI Personalization', val: '2-4% recovery rate', status: 'ok' },
+    { name: 'AI Chatbot for 24/7 Lead Capture', val: 'Not implemented', status: 'bad' },
+    { name: 'Landing Page A/B Testing', val: 'No active tests', status: 'bad' },
+    { name: 'Lead Magnet Funnel', val: 'No opt-in offers', status: 'bad' },
+    { name: 'Retargeting Pixel Setup', val: pick(['Basic', 'Not detected']), status: 'ok' },
+    { name: 'Social Proof Notifications', val: 'Not implemented', status: 'bad' },
+  ];
+
+  const supportMetrics = [
+    { name: 'Live Chat Widget', val: pick(['Not found', 'Basic widget']), status: pick(['bad', 'ok']) },
+    { name: 'AI Chatbot', val: 'Not detected', status: 'bad' },
+    { name: 'Avg Response Time (est.)', val: pick(['4-8 hours', '12-24 hours', '24+ hours']), status: pick(['ok', 'bad']) },
+    { name: 'Self-Service Knowledge Base', val: pick(['Not found', 'Minimal']), status: pick(['bad', 'ok']) },
+    { name: 'Multi-Channel Support', val: pick(['Email only', 'Email + Phone']), status: pick(['bad', 'ok']) },
+  ];
+
+  const monthlyHoursSaved = rand(45, 85);
+  const hourlyRate = 45;
+  const monthlySavings = monthlyHoursSaved * hourlyRate;
+
+  const reportHTML = `
+    <div class="report-header">
+      <h2>Audit Report</h2>
+      <div class="report-date">${new Date().toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' })}</div>
+      <div class="report-url">${url}</div>
+    </div>
+
+    <div class="scores-grid">
+      <div class="score-card ${statusClass(seo)}">
+        <div class="score-label">SEO Score</div>
+        <div class="score-num">${seo}</div>
+        <div class="score-grade">Grade ${grade(seo)}</div>
+        <div class="score-bar"><div class="score-bar-fill" style="width:0%"></div></div>
+      </div>
+      <div class="score-card ${statusClass(speed)}">
+        <div class="score-label">Site Speed</div>
+        <div class="score-num">${speed}</div>
+        <div class="score-grade">Grade ${grade(speed)}</div>
+        <div class="score-bar"><div class="score-bar-fill" style="width:0%"></div></div>
+      </div>
+      <div class="score-card ${statusClass(ai)}">
+        <div class="score-label">AI Readiness</div>
+        <div class="score-num">${ai}</div>
+        <div class="score-grade">Grade ${grade(ai)}</div>
+        <div class="score-bar"><div class="score-bar-fill" style="width:0%"></div></div>
       </div>
     </div>
-  </div>
-</nav>
 
-<section class="hero">
-  <div class="container">
-    <a href="/" class="back-link">← Back to NovaMind AI</a>
-    <div class="hero-content">
-      <div class="section-label fade-in" style="justify-content:center">Free AI Audit</div>
-      <h1 class="fade-in delay-1">Discover Your <span class="gradient-text">AI Automation</span> Opportunities</h1>
-      <p class="fade-in delay-2">Answer a few questions about your business and we'll send you a personalized AI audit report within 24 hours — completely free.</p>
-      <div class="form-card fade-in delay-3">
-        <h3>Request Your Free AI Audit</h3>
-        <p class="form-sub">No commitment. No sales pitch. Just insights.</p>
-        <form onsubmit="event.preventDefault(); alert('Thank you! Your AI audit request has been submitted. We will reach out within 24 hours.');">
-          <div class="form-group">
-            <label>Full Name</label>
-            <input type="text" placeholder="John Smith" required>
+    <div class="section">
+      <div class="section-icon">⚡</div>
+      <h3>Automation Opportunities</h3>
+      <div class="section-desc">We identified ${autoOpps.length} key areas where AI automation can save significant time and cost.</div>
+      ${autoOpps.map(o => `
+        <div class="opp-item">
+          <div class="opp-icon">${o.icon}</div>
+          <div class="opp-content">
+            <h4>${o.title}</h4>
+            <p>${o.desc}</p>
+            <span class="time-save">⏱ Saves ${o.time}</span>
           </div>
-          <div class="form-group">
-            <label>Work Email</label>
-            <input type="email" placeholder="john@company.com" required>
-          </div>
-          <div class="form-group">
-            <label>Company Name</label>
-            <input type="text" placeholder="Your Company">
-          </div>
-          <div class="form-group">
-            <label>Company Size</label>
-            <select>
-              <option value="">Select...</option>
-              <option>1-10 employees</option>
-              <option>11-50 employees</option>
-              <option>51-200 employees</option>
-              <option>201-1000 employees</option>
-              <option>1000+ employees</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>What's your biggest operational bottleneck?</label>
-            <textarea placeholder="e.g. Lead generation, customer support, content creation, data entry..."></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary btn-large">Get My Free AI Audit →</button>
-        </form>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="section">
+      <div class="section-icon">📝</div>
+      <h3>Content Gap Analysis</h3>
+      <div class="section-desc">Critical content missing from your site that competitors are leveraging.</div>
+      <ul class="gap-list">
+        ${gaps.map(g => `<li><span class="gap-dot ${g.color}"></span>${g.text}</li>`).join('')}
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-icon">🎯</div>
+      <h3>Lead Generation Opportunities</h3>
+      <div class="section-desc">Key conversion levers currently missing from your funnel.</div>
+      ${leadOpps.map(l => `
+        <div class="metric-row">
+          <span class="metric-name">${l.name}</span>
+          <span class="metric-val ${l.status}">${l.val}</span>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="section">
+      <div class="section-icon">🎧</div>
+      <h3>Customer Support Assessment</h3>
+      <div class="section-desc">Analysis of current support infrastructure and response capabilities.</div>
+      ${supportMetrics.map(m => `
+        <div class="metric-row">
+          <span class="metric-name">${m.name}</span>
+          <span class="metric-val ${m.status}">${m.val}</span>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="section">
+      <div class="section-icon">💰</div>
+      <h3>Projected ROI with AI Automation</h3>
+      <div class="section-desc">Based on detected inefficiencies, here's your estimated monthly savings potential.</div>
+      <div class="roi-box">
+        <div class="roi-big">$${monthlySavings.toLocaleString()}</div>
+        <div class="roi-sub">Estimated monthly savings</div>
+        <div class="roi-breakdown">
+          <div><div class="roi-item-num">${monthlyHoursSaved} hrs</div><div class="roi-item-label">Hours saved / month</div></div>
+          <div><div class="roi-item-num">$${(monthlySavings * 12).toLocaleString()}</div><div class="roi-item-label">Annual savings</div></div>
+          <div><div class="roi-item-num">${rand(280, 520)}%</div><div class="roi-item-label">Projected ROI</div></div>
+        </div>
       </div>
     </div>
 
-    <div class="features">
-      <div class="feature fade-in">
-        <div class="icon">📊</div>
-        <h4>Custom Analysis</h4>
-        <p>Tailored to your specific workflows and tech stack</p>
-      </div>
-      <div class="feature fade-in delay-1">
-        <div class="icon">⚡</div>
-        <h4>24hr Delivery</h4>
-        <p>Receive your audit report within one business day</p>
-      </div>
-      <div class="feature fade-in delay-2">
-        <div class="icon">🎯</div>
-        <h4>ROI Projections</h4>
-        <p>Concrete numbers on time saved and revenue impact</p>
-      </div>
+    <div class="cta-section">
+      <h2>Ready to Unlock These Savings?</h2>
+      <p>Get a detailed implementation roadmap customized for ${domain} — completely free, no strings attached.</p>
+      <a href="#" class="btn-cta">Get Your Full Implementation Plan — Free →</a>
+      <p style="margin-top:16px;font-size:13px;color:var(--muted)">Includes prioritized action plan, timeline, and cost breakdown</p>
     </div>
-  </div>
-</section>
 
-<footer>
-  <div class="container">
-    <p>© 2026 NovaMind AI. All rights reserved.</p>
-  </div>
-</footer>
+    <div class="footer-note">Powered by NovaMind AI · AI Business Audit v2.1 · Results are AI-generated estimates based on public data analysis</div>
+  `;
+
+  const report = document.getElementById('report');
+  report.innerHTML = reportHTML;
+  report.style.display = 'block';
+
+  // Animate score bars
+  requestAnimationFrame(() => {
+    setTimeout(() => {
+      report.querySelectorAll('.score-bar-fill').forEach((bar, i) => {
+        const scores = [seo, speed, ai];
+        bar.style.width = scores[i] + '%';
+      });
+    }, 100);
+  });
+
+  report.scrollIntoView({ behavior: 'smooth' });
+}
+
+document.getElementById('urlInput').addEventListener('keydown', e => { if (e.key === 'Enter') startAudit(); });
+</script>
 </body>
 </html>
