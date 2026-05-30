@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaMind AI — AI Automation Agency</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #111118;
+  --bg-card: rgba(255, 255, 255, 0.03);
+  --glass: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-hover: rgba(255, 255, 255, 0.10);
+  --text-primary: #f0f0f5;
+  --text-secondary: #8a8aa0;
+  --text-muted: #55556a;
+  --accent: #6c5ce7;
+  --accent-light: #a29bfe;
+  --accent-glow: rgba(108, 92, 231, 0.3);
+  --green: #00d4aa;
+  --green-glow: rgba(0, 212, 170, 0.2);
+  --gold: #ffd32a;
+  --gradient-1: linear-gradient(135deg, #6c5ce7, #a29bfe, #74b9ff);
+  --gradient-2: linear-gradient(135deg, #00d4aa, #00b894);
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== GLOBAL ===== */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+section { padding: 100px 0; position: relative; }
+
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--accent-light);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-label::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.section-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 20px;
+  letter-spacing: -0.03em;
+}
+
+.section-subtitle {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  max-width: 560px;
+  line-height: 1.7;
+}
+
+.gradient-text {
+  background: var(--gradient-1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ===== ANIMATED BG ===== */
+.bg-grid {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-glow {
+  position: fixed;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  filter: blur(150px);
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 0;
+}
+.bg-glow-1 { top: -200px; left: -100px; background: #6c5ce7; }
+.bg-glow-2 { bottom: -200px; right: -100px; background: #00d4aa; opacity: 0.1; }
+
+/* ===== NAV ===== */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 16px 0;
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  background: rgba(10, 10, 15, 0.7);
+  border-bottom: 1px solid var(--glass-border);
+  transition: all 0.3s ease;
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-weight: 800;
+  font-size: 1.3rem;
+  letter-spacing: -0.03em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.logo-icon {
+  width: 32px; height: 32px;
+  background: var(--gradient-1);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+}
+
+.nav-links { display: flex; gap: 32px; align-items: center; }
+.nav-links a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--text-primary); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 28px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+}
+
+.btn-primary {
+  background: var(--gradient-1);
+  color: #fff;
+  box-shadow: 0 4px 20px var(--accent-glow);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px var(--accent-glow);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--glass-border);
+}
+.btn-outline:hover {
+  background: var(--glass);
+  border-color: var(--accent);
+}
+
+.btn-large {
+  padding: 16px 40px;
+  font-size: 1rem;
+  border-radius: var(--radius);
+}
+
+.mobile-menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 100px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-content { text-align: center; max-width: 800px; margin: 0 auto; }
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 100px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 32px;
+  backdrop-filter: blur(10px);
+}
+.hero-badge .dot {
+  width: 6px; height: 6px;
+  background: var(--green);
+  border-radius: 50%;
+  animation: pulse-dot 2s infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.hero h1 {
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  margin-bottom: 24px;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  max-width: 580px;
+  margin: 0 auto 40px;
+  line-height: 1.7;
+}
+
+.hero-cta { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  margin-top: 64px;
+  padding-top: 48px;
+  border-top: 1px solid var(--glass-border);
+}
+.hero-stat-value {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  background: var(--gradient-1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-stat-label {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+/* ===== LOGOS BAR ===== */
+.logos-section {
+  padding: 60px 0;
+  border-top: 1px solid var(--glass-border);
+  border-bottom: 1px solid var(--glass-border);
+  position: relative;
+  z-index: 1;
+}
+.logos-section .section-label { justify-content: center; margin-bottom: 32px; }
+.logos-section .section-label::before { display: none; }
+.logos-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 48px;
+  flex-wrap: wrap;
+  opacity: 0.4;
+}
+.logo-item {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* ===== SERVICES ===== */
+.services { position: relative; z-index: 1; }
+.services-header { text-align: center; margin-bottom: 64px; }
+.services-header .section-subtitle { margin: 0 auto; }
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.service-card {
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  padding: 36px 28px;
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  overflow: hidden;
+}
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.service-card:hover {
+  border-color: rgba(108, 92, 231, 0.3);
+  background: var(--glass-hover);
+  transform: translateY(-4px);
+}
+.service-card:hover::before { opacity: 1; }
+
+.service-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+}
+
+.service-card h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  letter-spacing: -0.02em;
+}
+
+.service-card p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  margin-bottom: 20px;
+}
+
+.service-metric {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: var(--green-glow);
+  border: 1px solid rgba(0, 212, 170, 0.15);
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--green);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ===== PROCESS ===== */
+.process { position: relative; z-index: 1; }
+.process-header { text-align: center; margin-bottom: 64px; }
+.process-header .section-subtitle { margin: 0 auto; }
+
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.process-step {
+  text-align: center;
+  position: relative;
+}
+.process-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 32px;
+  right: -12px;
+  width: 24px;
+  height: 2px;
+  background: var(--glass-border);
+}
+
+.step-number {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin: 0 auto 20px;
+  color: var(--accent-light);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.process-step h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  letter-spacing: -0.02em;
+}
+.process-step p {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ===== TESTIMONIALS ===== */
+.testimonials {
+  position: relative;
+  z-index: 1;
+}
+.testimonials-header { text-align: center; margin-bottom: 64px; }
+.testimonials-header .section-subtitle { margin: 0 auto; }
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.testimonial-card {
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  padding: 32px;
+  transition: all 0.3s ease;
+}
+.testimonial-card:hover {
+  border-color: rgba(108, 92, 231, 0.2);
+  background: var(--glass-hover);
+}
+
+.testimonial-stars {
+  color: var(--gold);
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+
+.testimonial-text {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 24px;
+  font-style: italic;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.testimonial-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--gradient-1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #fff;
+}
+
+.testimonial-info h4 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.testimonial-info p {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* ===== PRICING ===== */
+.pricing { position: relative; z-index: 1; }
+.pricing-header { text-align: center; margin-bottom: 64px; }
+.pricing-header .section-subtitle { margin: 0 auto; }
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.pricing-card {
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  padding: 40px 32px;
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+}
+.pricing-card.featured {
+  border-color: rgba(108, 92, 231, 0.4);
+  background: rgba(108, 92, 231, 0.05);
+  transform: scale(1.03);
+}
+.pricing-card.featured::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--gradient-1);
+}
+.pricing-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(108, 92, 231, 0.3);
+}
+.pricing-card.featured:hover {
+  transform: scale(1.03) translateY(-4px);
+}
+
+.pricing-badge {
+  display: inline-block;
+  padding: 4px 14px;
+  background: var(--accent-glow);
+  border: 1px solid rgba(108, 92, 231, 0.3);
+  border-radius: 100px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent-light);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 20px;
+}
+
+.pricing-card h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  letter-spacing: -0.02em;
+}
+.pricing-card .pricing-desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+.pricing-amount {
+  font-size: 2.8rem;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  margin-bottom: 4px;
+}
+.pricing-amount span {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.pricing-note {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 28px;
+}
+
+.pricing-features {
+  list-style: none;
+  margin-bottom: 32px;
+}
+.pricing-features li {
+  padding: 10px 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+.pricing-features li:last-child { border-bottom: none; }
+.pricing-features .check {
+  color: var(--green);
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.pricing-card .btn { width: 100%; }
+
+/* ===== CTA SECTION ===== */
+.cta-section {
+  position: relative;
+  z-index: 1;
+  padding: 100px 0;
+}
+
+.cta-box {
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 80px 48px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.cta-box::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), var(--accent-light), transparent);
+}
+.cta-box::after {
+  content: '';
+  position: absolute;
+  top: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, var(--accent-glow), transparent 70%);
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.cta-box h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 1;
+}
+.cta-box p {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  max-width: 500px;
+  margin: 0 auto 36px;
+  line-height: 1.7;
+  position: relative;
+  z-index: 1;
+}
+.cta-box .btn { position: relative; z-index: 1; }
+
+.cta-guarantee {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  padding: 48px 0;
+  border-top: 1px solid var(--glass-border);
+  position: relative;
+  z-index: 1;
+}
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-left p {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+.footer-links { display: flex; gap: 24px; }
+.footer-links a {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--text-primary); }
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  opacity: 0;
+  animation: fadeInUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+.delay-5 { animation-delay: 0.5s; }
+
+/* ===== SCROLL ANIMATIONS ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+  .pricing-card.featured { transform: none; }
+  .pricing-card.featured:hover { transform: translateY(-4px); }
+  .process-steps { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+  .process-step:not(:last-child)::after { display: none; }
+}
+
+@media (max-width: 768px) {
+  section { padding: 72px 0; }
+  .nav-links { display: none; }
+  .mobile-menu-btn { display: block; }
+  .services-grid { grid-template-columns: 1fr; }
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .pricing-grid { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
+  .process-steps { grid-template-columns: 1fr; max-width: 320px; margin: 0 auto; }
+  .hero-stats { flex-direction: column; gap: 24px; }
+  .cta-box { padding: 48px 24px; }
+  .footer-inner { flex-direction: column; gap: 24px; text-align: center; }
+  .hero h1 { font-size: 2.4rem; }
+  .logos-bar { gap: 24px; }
+  .logo-item { font-size: 0.9rem; }
+}
+
+@media (max-width: 480px) {
+  .container { padding: 0 16px; }
+  .hero h1 { font-size: 2rem; }
+  .hero-cta { flex-direction: column; align-items: center; }
+  .hero-cta .btn { width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<!-- Background Effects -->
+<div class="bg-grid"></div>
+<div class="bg-glow bg-glow-1"></div>
+<div class="bg-glow bg-glow-2"></div>
+
+<!-- Navigation -->
+<nav>
+  <div class="container">
+    <div class="nav-inner">
+      <div class="logo">
+        <div class="logo-icon">⚡</div>
+        NovaMind AI
+      </div>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#results">Results</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#audit" class="btn btn-primary">Get Free Audit</a>
+      </div>
+      <button class="mobile-menu-btn" onclick="document.getElementById('audit').scrollIntoView({behavior:'smooth'})">☰</button>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge fade-in">
+        <span class="dot"></span>
+        Now accepting 3 new clients for Q3 2026
+      </div>
+      <h1 class="fade-in delay-1">Your Business Runs on <span class="gradient-text">AI Autopilot</span></h1>
+      <p class="fade-in delay-2">We build custom AI systems that generate leads, automate operations, and scale your revenue — while you sleep. No generic chatbots. Real automation that moves the needle.</p>
+      <div class="hero-cta fade-in delay-3">
+        <a href="#audit" class="btn btn-primary btn-large">Get Your Free AI Audit →</a>
+        <a href="#services" class="btn btn-outline btn-large">See How It Works</a>
+      </div>
+      <div class="hero-stats fade-in delay-4">
+        <div>
+          <div class="hero-stat-value">47+</div>
+          <div class="hero-stat-label">Businesses Automated</div>
+        </div>
+        <div>
+          <div class="hero-stat-value">$2.3M</div>
+          <div class="hero-stat-label">Revenue Generated for Clients</div>
+        </div>
+        <div>
+          <div class="hero-stat-value">12,400+</div>
+          <div class="hero-stat-label">Hours Saved Monthly</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Trusted By -->
+<section class="logos-section">
+  <div class="container">
+    <div class="section-label" style="justify-content:center">Trusted by forward-thinking companies</div>
+    <div class="logos-bar">
+      <div class="logo-item">ShopScale</div>
+      <div class="logo-item">DataPulse</div>
+      <div class="logo-item">GrowthHive</div>
+      <div class="logo-item">NexaCRM</div>
+      <div class="logo-item">VelocityAI</div>
+      <div class="logo-item">ApexSaaS</div>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="services-header">
+      <div class="section-label reveal">What We Build</div>
+      <h2 class="section-title reveal">Six AI Systems. <span class="gradient-text">Infinite Leverage.</span></h2>
+      <p class="section-subtitle reveal">Each system is custom-built for your business. No templates, no plugins — production-grade AI that compounds results over time.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">🎯</div>
+        <h3>AI Lead Generation</h3>
+        <p>Automated prospect identification, enrichment, and outreach sequences that fill your pipeline without a single cold call. Runs 24/7 across LinkedIn, email, and web.</p>
+        <div class="service-metric">↑ 3x more qualified leads</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">✍️</div>
+        <h3>AI Content Factory</h3>
+        <p>End-to-end content production engine: blog posts, social threads, newsletters, ad copy — all on-brand, SEO-optimized, and published automatically on your schedule.</p>
+        <div class="service-metric">⚡ 10x content output</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">💬</div>
+        <h3>AI Customer Support</h3>
+        <p>Intelligent support agents that resolve 80% of tickets instantly, escalate complex issues with full context, and learn from every interaction to get smarter daily.</p>
+        <div class="service-metric">⏱ Save 20hrs/week</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🔍</div>
+        <h3>Data Scraping Intelligence</h3>
+        <p>Continuous market monitoring: competitor pricing, product catalogs, review sentiment, job postings — structured data delivered to your dashboard or CRM in real-time.</p>
+        <div class="service-metric">📊 50+ data sources</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">⚙️</div>
+        <h3>AI Workflow Automation</h3>
+        <p>Connect your entire tech stack with intelligent automation. Invoicing, onboarding, reporting, data entry — the repetitive work disappears so your team focuses on growth.</p>
+        <div class="service-metric">🚀 40hrs saved/week avg</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">📈</div>
+        <h3>AI SEO System</h3>
+        <p>Automated keyword research, content gap analysis, technical audits, and link-building outreach. A complete SEO engine that compounds organic traffic month after month.</p>
+        <div class="service-metric">🔝 287% organic growth avg</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Process -->
+<section class="process" id="process">
+  <div class="container">
+    <div class="process-header">
+      <div class="section-label reveal">How It Works</div>
+      <h2 class="section-title reveal">From Discovery to <span class="gradient-text">Deployment</span></h2>
+      <p class="section-subtitle reveal">We don't just hand you a tool and wish you luck. We architect, build, deploy, and optimize your AI systems end-to-end.</p>
+    </div>
+    <div class="process-steps">
+      <div class="process-step reveal">
+        <div class="step-number">01</div>
+        <h3>Free AI Audit</h3>
+        <p>We analyze your workflows, identify automation opportunities, and map your highest-ROI use cases — before you spend a dollar.</p>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-number">02</div>
+        <h3>Custom Blueprint</h3>
+        <p>You receive a detailed architecture plan: what we'll build, expected outcomes, timeline, and integration points with your existing tools.</p>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-number">03</div>
+        <h3>Build & Deploy</h3>
+        <p>Our engineers build and test your systems in a staging environment. Once verified, we deploy to production with monitoring and alerts.</p>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-number">04</div>
+        <h3>Optimize & Scale</h3>
+        <p>Monthly performance reviews, A/B testing, model fine-tuning, and scaling. Your systems get better every single month.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials" id="results">
+  <div class="container">
+    <div class="testimonials-header">
+      <div class="section-label reveal">Client Results</div>
+      <h2 class="section-title reveal">Real Businesses. <span class="gradient-text">Real Numbers.</span></h2>
+      <p class="section-subtitle reveal">We measure success in revenue, hours saved, and systems that run without hand-holding.</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Our inbound leads went from 30/month to 110 in under 60 days. The AI lead gen system runs completely on autopilot — my sales team just shows up to qualified demos now."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">MR</div>
+          <div class="testimonial-info">
+            <h4>Marcus Reynolds</h4>
+            <p>CEO, ApexSaaS — B2B SaaS</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"We replaced our entire content team with their AI Content Factory. 40+ pieces per month, all on-brand, SEO-optimized. Organic traffic is up 240% in 4 months."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">SK</div>
+          <div class="testimonial-info">
+            <h4>Sarah Kim</h4>
+            <p>Founder, GrowthHive — E-commerce</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"The workflow automation alone saved us 35 hours per week. But the real magic? Zero errors in invoicing since deployment. It just works, every single day."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">JT</div>
+          <div class="testimonial-info">
+            <h4>James Thornton</h4>
+            <p>COO, DataPulse — Marketing Agency</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Their AI support agent handles 82% of our tickets without human intervention. Response time dropped from 4 hours to 11 seconds. Our CSAT scores are at an all-time high."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">LP</div>
+          <div class="testimonial-info">
+            <h4>Lisa Patel</h4>
+            <p>Head of CX, NexaCRM — SaaS Platform</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"We went from page 3 to page 1 for 14 target keywords in 90 days. The AI SEO system identified gaps our previous agency completely missed."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">DW</div>
+          <div class="testimonial-info">
+            <h4>David Walsh</h4>
+            <p>Founder, ShopScale — DTC Brand</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"The competitor price monitoring alone paid for itself in the first week. We caught a rival's flash sale in real-time and adjusted our pricing before losing any traffic."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">AH</div>
+          <div class="testimonial-info">
+            <h4>Amanda Hayes</h4>
+            <p>VP Growth, VelocityAI — Marketplace</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section class="pricing" id="pricing">
+  <div class="container">
+    <div class="pricing-header">
+      <div class="section-label reveal">Pricing</div>
+      <h2 class="section-title reveal">Invest in <span class="gradient-text">Systems, Not Hours.</span></h2>
+      <p class="section-subtitle reveal">Every plan includes a dedicated AI engineer, monthly optimization calls, and systems that work 24/7. Cancel anytime — but our clients never do.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card reveal">
+        <h3>Starter</h3>
+        <p class="pricing-desc">Perfect for small businesses ready to automate their first workflow.</p>
+        <div class="pricing-amount">$497<span>/mo</span></div>
+        <p class="pricing-note">Billed monthly. Cancel anytime.</p>
+        <ul class="pricing-features">
+          <li><span class="check">✓</span> 1 AI automation system</li>
+          <li><span class="check">✓</span> Up to 5,000 actions/month</li>
+          <li><span class="check">✓</span> Basic analytics dashboard</li>
+          <li><span class="check">✓</span> Email support (24hr response)</li>
+          <li><span class="check">✓</span> Monthly optimization review</li>
+          <li><span class="check">✓</span> Integration with 3 tools</li>
+        </ul>
+        <a href="#audit" class="btn btn-outline" style="width:100%">Get Started</a>
+      </div>
+      <div class="pricing-card featured reveal">
+        <div class="pricing-badge">Most Popular</div>
+        <h3>Growth</h3>
+        <p class="pricing-desc">For scaling businesses that need multiple AI systems working together.</p>
+        <div class="pricing-amount">$997<span>/mo</span></div>
+        <p class="pricing-note">Billed monthly. Dedicated engineer included.</p>
+        <ul class="pricing-features">
+          <li><span class="check">✓</span> 3 AI automation systems</li>
+          <li><span class="check">✓</span> Up to 25,000 actions/month</li>
+          <li><span class="check">✓</span> Advanced analytics & reporting</li>
+          <li><span class="check">✓</span> Priority support (4hr response)</li>
+          <li><span class="check">✓</span> Bi-weekly optimization calls</li>
+          <li><span class="check">✓</span> Integration with 10 tools</li>
+          <li><span class="check">✓</span> Dedicated AI engineer</li>
+          <li><span class="check">✓</span> Custom model fine-tuning</li>
+        </ul>
+        <a href="#audit" class="btn btn-primary" style="width:100%">Get Started</a>
+      </div>
+      <div class="pricing-card reveal">
+        <div class="pricing-badge" style="background:rgba(0,212,170,0.15);border-color:rgba(0,212,170,0.3);color:var(--green);">White Glove</div>
+        <h3>Enterprise</h3>
+        <p class="pricing-desc">Full-service AI transformation for established businesses and agencies.</p>
+        <div class="pricing-amount">Custom</div>
+        <p class="pricing-note">Tailored to your scale and complexity.</p>
+        <ul class="pricing-features">
+          <li><span class="check">✓</span> Unlimited AI systems</li>
+          <li><span class="check">✓</span> Unlimited actions/month</li>
+          <li><span class="check">✓</span> Custom dashboard & BI</li>
+          <li><span class="check">✓</span> Slack/Teams direct access</li>
+          <li><span class="check">✓</span> Weekly strategy sessions</li>
+          <li><span class="check">✓</span> Unlimited integrations</li>
+          <li><span class="check">✓</span> Full engineering team</li>
+          <li><span class="check">✓</span> SLA & uptime guarantees</li>
+          <li><span class="check">✓</span> White-label options</li>
+        </ul>
+        <a href="#audit" class="btn btn-outline" style="width:100%">Contact Sales</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="audit">
+  <div class="container">
+    <div class="cta-box reveal">
+      <h2>Ready to See What AI <br>Can Do for <span class="gradient-text">Your Business?</span></h2>
+      <p>Book a free 30-minute AI audit. We'll analyze your workflows, identify your highest-ROI automation opportunities, and show you exactly what's possible — no strings attached.</p>
+      <a href="mailto:hello@novamindai.com?subject=Free%20AI%20Audit%20Request" class="btn btn-primary btn-large">Get Your Free AI Audit →</a>
+      <div class="cta-guarantee">
+        🔒 No commitment required · 100% free · Results in 30 minutes
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <div class="logo">
+          <div class="logo-icon">⚡</div>
+          NovaMind AI
+        </div>
+        <p>© 2026 NovaMind AI. All rights reserved.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#results">Results</a>
+        <a href="mailto:hello@novamindai.com">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Scroll reveal animation
+const revealElements = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, index) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => {
+        entry.target.classList.add('visible');
+      }, index * 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+revealElements.forEach(el => observer.observe(el));
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// Nav background on scroll
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  if (window.scrollY > 50) {
+    nav.style.background = 'rgba(10, 10, 15, 0.9)';
+  } else {
+    nav.style.background = 'rgba(10, 10, 15, 0.7)';
+  }
+});
+</script>
+
+</body>
+</html>

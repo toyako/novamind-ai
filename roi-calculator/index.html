@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI ROI Calculator — NovaMind AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #111118;
+  --bg-card: rgba(255, 255, 255, 0.03);
+  --glass: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-hover: rgba(255, 255, 255, 0.10);
+  --text-primary: #f0f0f5;
+  --text-secondary: #8a8aa0;
+  --text-muted: #55556a;
+  --accent: #6c5ce7;
+  --accent-light: #a29bfe;
+  --accent-glow: rgba(108, 92, 231, 0.3);
+  --green: #00d4aa;
+  --green-glow: rgba(0, 212, 170, 0.2);
+  --gold: #ffd32a;
+  --gradient-1: linear-gradient(135deg, #6c5ce7, #a29bfe, #74b9ff);
+  --gradient-2: linear-gradient(135deg, #00d4aa, #00b894);
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg-primary); color: var(--text-primary);
+  line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased;
+}
+.container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+.bg-grid {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 60px 60px; pointer-events: none; z-index: 0;
+}
+.bg-glow {
+  position: fixed; width: 600px; height: 600px; border-radius: 50%;
+  filter: blur(150px); opacity: 0.15; pointer-events: none; z-index: 0;
+}
+.bg-glow-1 { top: -200px; left: -100px; background: #6c5ce7; }
+.bg-glow-2 { bottom: -200px; right: -100px; background: #00d4aa; opacity: 0.1; }
+
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 16px 0;
+  backdrop-filter: blur(20px) saturate(180%); background: rgba(10, 10, 15, 0.7);
+  border-bottom: 1px solid var(--glass-border);
+}
+.nav-inner { display: flex; align-items: center; justify-content: space-between; }
+.logo { font-weight: 800; font-size: 1.3rem; display: flex; align-items: center; gap: 8px; }
+.logo-icon {
+  width: 32px; height: 32px; background: var(--gradient-1);
+  border-radius: 8px; display: flex; align-items: center; justify-content: center;
+}
+.nav-links { display: flex; gap: 32px; align-items: center; }
+.nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
+.nav-links a:hover { color: var(--text-primary); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 12px 28px; border-radius: var(--radius-sm); font-weight: 600;
+  font-size: 0.9rem; text-decoration: none; transition: all 0.3s ease;
+  cursor: pointer; border: none; font-family: inherit;
+}
+.btn-primary { background: var(--gradient-1); color: #fff; box-shadow: 0 4px 20px var(--accent-glow); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px var(--accent-glow); }
+.btn-large { padding: 16px 40px; font-size: 1rem; border-radius: var(--radius); }
+
+.gradient-text { background: var(--gradient-1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.section-label {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 500;
+  color: var(--accent-light); text-transform: uppercase; letter-spacing: 3px;
+  margin-bottom: 16px; display: flex; align-items: center; gap: 10px;
+}
+.section-label::before { content: ''; width: 24px; height: 1px; background: var(--accent); }
+
+.hero {
+  min-height: 100vh; display: flex; align-items: center;
+  padding-top: 100px; position: relative; z-index: 1;
+}
+.hero-content { text-align: center; max-width: 700px; margin: 0 auto; }
+.hero h1 {
+  font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 900;
+  line-height: 1.1; letter-spacing: -0.04em; margin-bottom: 24px;
+}
+.hero p { font-size: 1.15rem; color: var(--text-secondary); margin: 0 auto 40px; line-height: 1.7; max-width: 600px; }
+
+.back-link {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--accent-light); text-decoration: none; font-size: 0.9rem;
+  font-weight: 500; margin-bottom: 32px; transition: color 0.2s;
+}
+.back-link:hover { color: var(--text-primary); }
+
+.calculator-card {
+  background: var(--bg-card); border: 1px solid var(--glass-border);
+  border-radius: var(--radius); padding: 48px 40px; max-width: 600px;
+  margin: 0 auto; position: relative;
+}
+.calculator-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: var(--gradient-1);
+}
+.calculator-card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 24px; text-align: center; }
+
+.slider-group { margin-bottom: 28px; }
+.slider-label {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 10px;
+}
+.slider-label label { font-size: 0.88rem; font-weight: 600; color: var(--text-secondary); }
+.slider-value {
+  font-family: 'JetBrains Mono', monospace; font-size: 1rem;
+  font-weight: 700; color: var(--accent-light);
+}
+input[type="range"] {
+  width: 100%; height: 6px; -webkit-appearance: none; appearance: none;
+  background: rgba(255,255,255,0.08); border-radius: 3px; outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--accent); cursor: pointer; border: 2px solid var(--bg-primary);
+  box-shadow: 0 0 10px var(--accent-glow);
+}
+
+.results {
+  margin-top: 36px; padding-top: 32px;
+  border-top: 1px solid var(--glass-border);
+}
+.results h4 {
+  font-size: 0.82rem; font-weight: 600; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 2px; margin-bottom: 24px;
+  text-align: center;
+}
+.result-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  margin-bottom: 24px;
+}
+.result-item {
+  text-align: center; padding: 20px 12px;
+  background: rgba(255,255,255,0.02); border-radius: var(--radius-sm);
+  border: 1px solid var(--glass-border);
+}
+.result-value {
+  font-size: 1.6rem; font-weight: 800; letter-spacing: -0.03em;
+  background: var(--gradient-2);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.result-label { font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; font-weight: 500; }
+
+.result-summary {
+  text-align: center; padding: 20px;
+  background: var(--green-glow); border: 1px solid rgba(0, 212, 170, 0.15);
+  border-radius: var(--radius-sm);
+}
+.result-summary p { font-size: 0.95rem; color: var(--text-secondary); }
+.result-summary strong { color: var(--green); }
+
+.cta-row { text-align: center; margin-top: 32px; }
+
+footer {
+  padding: 48px 0; border-top: 1px solid var(--glass-border);
+  position: relative; z-index: 1; text-align: center;
+}
+footer p { font-size: 0.82rem; color: var(--text-muted); }
+
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+.fade-in { opacity: 0; animation: fadeInUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+
+@media (max-width: 768px) {
+  .result-grid { grid-template-columns: 1fr; }
+  .calculator-card { padding: 32px 24px; }
+}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="bg-glow bg-glow-1"></div>
+<div class="bg-glow bg-glow-2"></div>
+
+<nav>
+  <div class="container">
+    <div class="nav-inner">
+      <a href="/" class="logo" style="text-decoration:none;color:inherit">
+        <div class="logo-icon">⚡</div>
+        NovaMind AI
+      </a>
+      <div class="nav-links">
+        <a href="/#services">Services</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/#results">Results</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="container">
+    <a href="/" class="back-link">← Back to NovaMind AI</a>
+    <div class="hero-content">
+      <div class="section-label fade-in" style="justify-content:center">ROI Calculator</div>
+      <h1 class="fade-in delay-1">Calculate Your <span class="gradient-text">AI ROI</span> in Seconds</h1>
+      <p class="fade-in delay-2">Adjust the sliders to match your business and see how much time and money AI automation could save you every month.</p>
+
+      <div class="calculator-card fade-in delay-2">
+        <h3>Your Business Details</h3>
+
+        <div class="slider-group">
+          <div class="slider-label">
+            <label>Employees doing repetitive tasks</label>
+            <span class="slider-value" id="employeesVal">5</span>
+          </div>
+          <input type="range" id="employees" min="1" max="100" value="5" oninput="calculate()">
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label">
+            <label>Avg hours/week on repetitive work (per employee)</label>
+            <span class="slider-value" id="hoursVal">15</span>
+          </div>
+          <input type="range" id="hours" min="1" max="40" value="15" oninput="calculate()">
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label">
+            <label>Avg hourly cost per employee ($)</label>
+            <span class="slider-value" id="costVal">$35</span>
+          </div>
+          <input type="range" id="cost" min="15" max="150" value="35" oninput="calculate()">
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label">
+            <label>Current monthly leads</label>
+            <span class="slider-value" id="leadsVal">50</span>
+          </div>
+          <input type="range" id="leads" min="10" max="1000" value="50" step="10" oninput="calculate()">
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label">
+            <label>Avg deal value ($)</label>
+            <span class="slider-value" id="dealVal">$2,000</span>
+          </div>
+          <input type="range" id="deal" min="100" max="50000" value="2000" step="100" oninput="calculate()">
+        </div>
+
+        <div class="results">
+          <h4>Estimated Monthly Impact</h4>
+          <div class="result-grid">
+            <div class="result-item">
+              <div class="result-value" id="timeSaved">300h</div>
+              <div class="result-label">Hours Saved / Month</div>
+            </div>
+            <div class="result-item">
+              <div class="result-value" id="moneySaved">$10.5K</div>
+              <div class="result-label">Labor Cost Saved</div>
+            </div>
+            <div class="result-item">
+              <div class="result-value" id="extraRevenue">$45K</div>
+              <div class="result-label">Extra Revenue (Leads)</div>
+            </div>
+          </div>
+          <div class="result-summary">
+            <p>AI automation could save you <strong id="totalImpact">$55.5K/month</strong> in total impact</p>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <a href="/audit-generator/" class="btn btn-primary btn-large">Get Your Free AI Audit →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© 2026 NovaMind AI. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+function formatCurrency(val) {
+  if (val >= 1000) return '$' + (val / 1000).toFixed(1) + 'K';
+  return '$' + Math.round(val).toLocaleString();
+}
+function formatHours(val) {
+  return Math.round(val).toLocaleString() + 'h';
+}
+function calculate() {
+  const employees = +document.getElementById('employees').value;
+  const hours = +document.getElementById('hours').value;
+  const cost = +document.getElementById('cost').value;
+  const leads = +document.getElementById('leads').value;
+  const deal = +document.getElementById('deal').value;
+
+  document.getElementById('employeesVal').textContent = employees;
+  document.getElementById('hoursVal').textContent = hours;
+  document.getElementById('costVal').textContent = '$' + cost;
+  document.getElementById('leadsVal').textContent = leads;
+  document.getElementById('dealVal').textContent = '$' + deal.toLocaleString();
+
+  const weeksPerMonth = 4.33;
+  const hoursSaved = Math.round(employees * hours * weeksPerMonth * 0.7); // 70% automation
+  const moneySaved = hoursSaved * cost;
+  const extraLeads = Math.round(leads * 1.5); // 3x = 150% more leads (showing the extra)
+  const extraRevenue = extraLeads * deal * 0.1; // 10% close rate on new leads
+  const total = moneySaved + extraRevenue;
+
+  document.getElementById('timeSaved').textContent = formatHours(hoursSaved);
+  document.getElementById('moneySaved').textContent = formatCurrency(moneySaved);
+  document.getElementById('extraRevenue').textContent = formatCurrency(extraRevenue);
+  document.getElementById('totalImpact').textContent = formatCurrency(total) + '/month';
+}
+calculate();
+</script>
+</body>
+</html>
